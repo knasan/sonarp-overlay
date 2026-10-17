@@ -8,7 +8,7 @@ inherit cmake desktop git-r3 xdg
 DESCRIPTION="Practice hub for Guitar Pro, audio, and learning material"
 HOMEPAGE="https://github.com/sonar-project/SonarPractice"
 EGIT_REPO_URI="https://github.com/sonar-project/SonarPractice.git"
-EGIT_COMMIT="v${PV}"
+EGIT_COMMIT="v0.1.4-rc.8"
 LICENSE="AGPL-3 MPL-2.0 Apache-2.0 OFL-1.1"
 SLOT="0"
 KEYWORDS="~amd64"
@@ -32,10 +32,10 @@ BDEPEND="
 "
 
 src_prepare() {
-	sed -i "s/^project(SonarPractice VERSION .*/project(SonarPractice VERSION ${PV})/" \
+	local cmake_pv="${PV%%_*}" 
+	sed -i "s/^project(SonarPractice VERSION .*/project(SonarPractice VERSION ${cmake_pv} LANGUAGES CXX)/" \
 		CMakeLists.txt || die
 
-	# v0.1.0 still FetchContents libgp_parser + rubberband; force system packages.
 	cat > cmake/Dependencies.cmake <<'EOF' || die
 # cmake/Dependencies.cmake
 # External dependencies for SonarPractice.
@@ -56,7 +56,9 @@ find_package(Qt6 6.8 REQUIRED COMPONENTS
     Qml
     QuickTest
     Widgets
+	Svg
 )
+find_package(Qt6 REQUIRED COMPONENTS LinguistTools)
 
 set(SONARPRACTICE_HAS_WEBENGINE OFF)
 find_package(Qt6 QUIET COMPONENTS WebEngineQuick)
