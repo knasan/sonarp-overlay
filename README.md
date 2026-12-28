@@ -14,6 +14,7 @@ Gentoo overlay for [SonarPractice](https://github.com/sonar-project/SonarPractic
 Add the overlay to Portage (as root):
 
 ```bash
+emerge --ask app-eselect/eselect-repository
 eselect repository add sonarp git https://github.com/knasan/sonarp-overlay
 emaint sync -r sonarp
 ```
